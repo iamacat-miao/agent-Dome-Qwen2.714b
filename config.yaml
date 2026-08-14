@@ -1,0 +1,27 @@
+# ============================================================
+# Hermes Agent 主配置文件
+# 说明：模型、provider、工具开关、路径等核心配置都集中在这里。
+# 修改后重启 CLI 生效。
+# ============================================================
+
+# ---------- LLM 供应商与模型 ----------
+provider: ollama                 # 当前使用的 provider（对应 providers/ 下的模块）
+model: qwen2.5:14b-instruct         # 模型名
+temperature: 0.1                 # 采样温度，越低越稳定
+base_url: http://localhost:11434 # Ollama 本地服务地址
+
+# ---------- 工具开关 ----------
+tools:
+  file: true                     # 文件读写工具
+  terminal: true                 # 终端命令工具
+
+# ---------- 路径配置（相对本文件所在目录，运行时自动转绝对路径）----------
+paths:
+  soul: SOUL.md                  # 人格设定文件
+  state_db: state.db             # SQLite 数据库（会话/消息记录）
+  logs: logs                     # 日志目录
+  sessions: sessions             # 会话归档目录
+
+# ---------- Agent 行为 ----------
+agent:
+  max_iterations: 10             # 思考循环最大迭代次数，防止无限调用工具
